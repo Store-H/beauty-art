@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEAUTY ART SYRIA | الكتالوج السريع للكوزمتك والتجميل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdfafd;
+      --surface: #eee4f1;
+      --card: #ffffff;
+      --ink: #221933;
+      --muted: #6b5e80;
+      --accent: #625195;
+      --accent-mid: #9a7fb7;
+      --accent-light: #c6aad0;
+      --accent-soft: #edd5eb;
+      --border: #e6d7ec;
+      --whatsapp: #25d366;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--ink); padding-bottom: 96px; }
+    body.modal-open { overflow: hidden; }
+
+    /* شريط الإعلانات العلوي */
+    .top-bar {
+      background: var(--accent);
+      color: #ffffff;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+    }
+
+    /* الهيدر الرئيسي */
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(98, 81, 149, 0.06);
+    }
+    .nav-bar {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .cart-icon-btn {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+    .cart-badge.hidden { display: none; }
+
+    /* البحث والأقسام */
+    .filter-bar {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px 12px;
+    }
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 10px 40px 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.92rem;
+      outline: none;
+      color: var(--ink);
+    }
+    .search-box:focus {
+      background: #fff;
+      border-color: var(--accent);
+    }
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cat-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* البنر الرئيسي Hero Banner */
+    .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .hero {
+      background: linear-gradient(125deg, #221933 0%, #625195 62%, #9a7fb7 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 22px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hero-tag {
+      display: inline-block;
+      width: fit-content;
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+    .hero h1 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .hero p {
+      font-size: 0.9rem;
+      color: var(--surface);
+      max-width: 540px;
+      line-height: 1.65;
+    }
+    .hero-cta {
+      margin-top: 6px;
+      width: fit-content;
+      background: #fff;
+      color: var(--accent);
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    /* رأس القسم */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .items-count {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* شبكة المنتجات */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 16px;
+    }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 4px 16px rgba(98, 81, 149, 0.04);
+    }
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(98, 81, 149, 0.1);
+    }
+    .img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .offer-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .shade-pill {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-light);
+    }
+
+    .product-info {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .product-cat {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .product-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: auto;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .product-price {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .old-price {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    /* أزرار الإضافة والكمية */
+    .add-btn {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--accent-mid); }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .qty-btn {
+      width: 30px;
+      height: 28px;
+      border: none;
+      background: #fff;
+      border-radius: 7px;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    .qty-val { font-weight: 800; font-size: 0.9rem; }
+
+    /* حالة عدم وجود نتائج */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--surface);
+      border-radius: 16px;
+    }
+    .reset-btn {
+      margin-top: 12px;
+      padding: 8px 18px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* تذييل المتجر */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 36px;
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); font-weight: 800; text-decoration: none; }
+
+    /* شريط السلة السفلي */
+    .cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 520px;
+      background: var(--accent);
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(98, 81, 149, 0.32);
+      z-index: 200;
+    }
+    .cart-bar.hidden { display: none; }
+    .cart-count {
+      background: #fff;
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 900;
+      margin-left: 8px;
+      font-size: 0.85rem;
+    }
+
+    /* نافذة إتمام الطلب */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 25, 51, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 300;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 22px 22px 0 0;
+      padding: 20px;
+      max-height: 88vh;
+      overflow-y: auto;
+      animation: slideUp 0.22s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .close-btn { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--muted); }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .input-group { margin-top: 12px; }
+    .input-group label { display: block; font-size: 0.85rem; font-weight: 800; margin-bottom: 4px; }
+    .input-group input, .input-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    .whatsapp-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">تشكيلة كوزمتك وتجميل مختارة • توصيل لكافة المحافظات</div>
+
+<header>
+  <div class="nav-bar">
+    <div class="brand">
+      <span class="brand-logo">BEAUTY ART SYRIA</span>
+      <span class="brand-sub">كوزمتك وتجميل</span>
+    </div>
+    <button class="cart-icon-btn" onclick="openCart()" aria-label="سلة المشتريات">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <path d="M16 10a4 4 0 0 1-8 0"></path>
+      </svg>
+      <span class="cart-badge hidden" id="headerCartBadge">0</span>
+    </button>
+  </div>
+
+  <div class="filter-bar">
+    <div class="search-wrap">
+      <span class="search-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <input type="text" id="searchInput" class="search-box" placeholder="ابحثي عن سيروم، مرطب، أحمر شفاه، ظلال، عروض...">
+    </div>
+    <div class="categories" id="categoryList"></div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="hero-tag">نموذج كتالوج سريع</span>
+    <h1>جمالك وتفاصيل عنايتك في مكان واحد</h1>
+    <p>تصفّحي منتجات التجميل والعناية والعروض المتوفرة واطلبي مباشرة عبر واتساب بفاتورة واضحة ومنظمة.</p>
+    <button class="hero-cta" onclick="setCategory('العروض الخاصة')">استعراض العروض الخاصة</button>
+  </section>
+
+  <div class="section-head">
+    <h2 class="section-title" id="sectionHeading">جميع المنتجات</h2>
+    <span class="items-count" id="itemsCount">0 منتج</span>
+  </div>
+
+  <div class="products-grid" id="productsGrid"></div>
+</main>
+
+<footer>
+  نموذج كتالوج إلكتروني لمتاجر التجميل — تنفيذ وتطوير <a href="https://daralamirat.shop" target="_blank" rel="noopener">فريق دار الأميرات للحلول الرقمية</a>
+</footer>
+
+<div class="cart-bar hidden" id="cartBar" onclick="openCart()">
+  <div><span class="cart-count" id="totalQty">0</span> إتمام الطلب عبر واتساب</div>
+  <div style="font-weight: 900;" id="totalPrice">0</div>
+</div>
+
+<div class="modal-overlay" id="cartModal" onclick="handleBackdropClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>سلة المشتريات</h3>
+      <button class="close-btn" onclick="closeCart()" aria-label="إغلاق">×</button>
+    </div>
+    <div id="cartItemsList"></div>
+    <div style="display:flex; justify-content:space-between; font-weight:900; font-size:1.1rem; margin:14px 0;">
+      <span>الإجمالي النهائي:</span>
+      <span id="modalTotal">0</span>
+    </div>
+    <div class="input-group">
+      <label>الاسم الكامل *</label>
+      <input type="text" id="custName" placeholder="مثال: لين منصور">
+    </div>
+    <div class="input-group">
+      <label>المحافظة والعنوان بالتفصيل *</label>
+      <input type="text" id="custAddress" placeholder="دمشق - جرمانا - جانب...">
+    </div>
+    <div class="input-group">
+      <label>ملاحظات إضافية (اختياري)</label>
+      <textarea id="custNotes" rows="2" placeholder="رقم الدرجة أو وقت التواصل..."></textarea>
+    </div>
+    <button class="whatsapp-btn" onclick="sendToWhatsApp()">
+      إرسال الطلب إلى واتساب
+    </button>
+  </div>
+</div>
+
+<script>
+  const STORE_CONFIG = {
+    name: "BEAUTY ART SYRIA",
+    whatsappNumber: "963900000000", // ضع رقم واتسابك للتجربة أو رقم التاجر عند التسليم
+    currency: "$",
+    fallbackImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect fill='%23eee4f1' width='400' height='400'/><text fill='%23625195' font-family='sans-serif' font-size='20' x='50%' y='50%' dominant-baseline='middle' text-anchor='middle'>BEAUTY ART</text></svg>"
+  };
+
+  const PRODUCTS = [
+    {
+      id: 201,
+      name: "سيروم نضارة وإشراقة للبشرة",
+      category: "العناية بالبشرة",
+      shade: "30 ml",
+      isOffer: true,
+      badgeText: "الأكثر طلباً",
+      price: 12,
+      oldPrice: 15,
+      img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80"
+    },
+    {
+      id: 202,
+      name: "أحمر شفاه كريمي ثابت",
+      category: "المكياج",
+      shade: "Berry Rose",
+      isOffer: false,
+      price: 7,
+      img: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500&q=80"
+    },
+    {
+      id: 203,
+      name: "باليت ظلال عيون مخملية",
+      category: "المكياج",
+      shade: "Velvet Mauve",
+      isOffer: true,
+      badgeText: "خصم خاص",
+      price: 14,
+      oldPrice: 18,
+      img: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500&q=80"
+    },
+    {
+      id: 204,
+      name: "كريم مرطب يومي عميق",
+      category: "العناية بالبشرة",
+      shade: "50 ml",
+      isOffer: false,
+      price: 11,
+      img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=500&q=80"
+    },
+    {
+      id: 205,
+      name: "مجموعة فرش مكياج ناعمة",
+      category: "أدوات التجميل",
+      shade: "7 قطع",
+      isOffer: false,
+      price: 13,
+      img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500&q=80"
+    },
+    {
+      id: 206,
+      name: "باقة العناية والتجميل المتكاملة",
+      category: "العروض الخاصة",
+      shade: "عرض مميز",
+      isOffer: true,
+      badgeText: "توفير",
+      price: 24,
+      oldPrice: 30,
+      img: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500&q=80"
+    }
+  ];
+
+  const CART_STORAGE_KEY = "beauty_art_syria_cart_v1";
+  let activeCategory = "الكل";
+
+  function parsePrice(rawPrice) {
+    if (typeof rawPrice === "number") return Number.isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : 0;
+    const num = parseFloat(String(rawPrice || "").replace(/[^0-9.]/g, ""));
+    return Number.isFinite(num) && num >= 0 ? num : 0;
+  }
+
+  function formatMoney(amount) {
+    return `${Number(amount).toLocaleString("en-US")} ${STORE_CONFIG.currency}`;
+  }
+
+  function normalizeArabic(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ة/g, "ه")
+      .replace(/ى/g, "ي")
+      .replace(/[\u064B-\u065F]/g, "")
+      .trim();
+  }
+
+  function loadCart() {
+    try {
+      const saved = localStorage.getItem(CART_STORAGE_KEY);
+      if (!saved) return {};
+      const parsed = JSON.parse(saved);
+      if (typeof parsed !== "object" || parsed === null) return {};
+      const validIds = new Set(PRODUCTS.map(p => String(p.id)));
+      const clean = {};
+      for (const [id, qty] of Object.entries(parsed)) {
+        const n = parseInt(qty, 10);
+        if (validIds.has(String(id)) && Number.isInteger(n) && n > 0) clean[String(id)] = n;
+      }
+      return clean;
+    } catch {
+      return {};
+    }
+  }
+
+  function saveCart() {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch {}
+  }
+
+  let cart = loadCart();
+
+  function initCategories() {
+    const baseCats = [...new Set(PRODUCTS.map(p => p.category).filter(Boolean))];
+    const orderedCats = ["الكل", "العروض الخاصة", ...baseCats.filter(c => c !== "العروض الخاصة")];
+    document.getElementById("categoryList").innerHTML = orderedCats.map(cat => `
+      <button class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat.replace(/'/g, "\\'")}')">${cat}</button>
+    `).join("");
+  }
+
+  function setCategory(cat) {
+    activeCategory = cat;
+    document.getElementById("sectionHeading").innerText = cat === "الكل" ? "جميع المنتجات" : cat;
+    initCategories();
+    renderProducts();
+  }
+
+  function resetFilters() {
+    activeCategory = "الكل";
+    document.getElementById("searchInput").value = "";
+    document.getElementById("sectionHeading").innerText = "جميع المنتجات";
+    initCategories();
+    renderProducts();
+  }
+
+  function renderProducts() {
+    const normQuery = normalizeArabic(document.getElementById("searchInput").value);
+    const filtered = PRODUCTS.filter(p => {
+      const matchCat =
+        activeCategory === "الكل" ||
+        (activeCategory === "العروض الخاصة" ? (p.isOffer || p.category === "العروض الخاصة") : p.category === activeCategory);
+      const matchSearch =
+        !normQuery ||
+        normalizeArabic(p.name).includes(normQuery) ||
+        normalizeArabic(p.category).includes(normQuery) ||
+        normalizeArabic(p.shade).includes(normQuery);
+      return matchCat && matchSearch;
+    });
+
+    document.getElementById("itemsCount").innerText = `${filtered.length} منتج`;
+    const grid = document.getElementById("productsGrid");
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <p style="font-weight:800; margin-bottom:4px;">لا توجد منتجات مطابقة لبحثك</p>
+          <small style="color:var(--muted);">جرّبي كلمة أخرى أو استعرضي جميع المنتجات</small><br>
+          <button class="reset-btn" onclick="resetFilters()">عرض كل المنتجات</button>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => {
+      const idStr = String(p.id);
+      const qty = cart[idStr] || 0;
+      const safePrice = parsePrice(p.price);
+      const safeOldPrice = p.oldPrice ? parsePrice(p.oldPrice) : 0;
+      const safeImg = p.img || STORE_CONFIG.fallbackImg;
+      const showTag = p.isOffer || p.category === "العروض الخاصة";
+
+      return `
+        <article class="product-card">
+          <div class="img-wrap">
+            ${showTag ? `<span class="offer-tag">${p.badgeText || "عرض"}</span>` : ""}
+            ${p.shade ? `<span class="shade-pill">${p.shade}</span>` : ""}
+            <img src="${safeImg}" alt="${p.name}" class="product-img" loading="lazy" onerror="this.onerror=null;this.src='${STORE_CONFIG.fallbackImg}'">
+          </div>
+          <div class="product-info">
+            <div class="product-cat">${p.category || ""}</div>
+            <h3 class="product-title">${p.name}</h3>
+            <div class="price-row">
+              <span class="product-price">${formatMoney(safePrice)}</span>
+              ${safeOldPrice > safePrice ? `<span class="old-price">${formatMoney(safeOldPrice)}</span>` : ""}
+            </div>
+            ${qty === 0
+              ? `<button class="add-btn" onclick="updateQty('${idStr}', 1)">أضف إلى السلة</button>`
+              : `<div class="qty-controls">
+                   <button class="qty-btn" onclick="updateQty('${idStr}', -1)">-</button>
+                   <span class="qty-val">${qty}</span>
+                   <button class="qty-btn" onclick="updateQty('${idStr}', 1)">+</button>
+                 </div>`
+            }
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function updateQty(id, delta) {
+    const idStr = String(id);
+    const nextQty = (cart[idStr] || 0) + delta;
+    if (nextQty <= 0) delete cart[idStr];
+    else cart[idStr] = nextQty;
+    saveCart();
+    renderProducts();
+    updateCartBar();
+  }
+
+  function calculateTotals() {
+    let totalQty = 0;
+    let totalPrice = 0;
+    const items = [];
+    for (const [id, qty] of Object.entries(cart)) {
+      const prod = PRODUCTS.find(p => String(p.id) === String(id));
+      const intQty = parseInt(qty, 10);
+      if (prod && Number.isInteger(intQty) && intQty > 0) {
+        const unitPrice = parsePrice(prod.price);
+        const subTotal = Number((unitPrice * intQty).toFixed(2));
+        totalQty += intQty;
+        totalPrice = Number((totalPrice + subTotal).toFixed(2));
+        items.push({ prod, qty: intQty, unitPrice, subTotal });
+      }
+    }
+    return { totalQty, totalPrice, items };
+  }
+
+  function updateCartBar() {
+    const { totalQty, totalPrice } = calculateTotals();
+    const bar = document.getElementById("cartBar");
+    const badge = document.getElementById("headerCartBadge");
+
+    if (totalQty > 0) {
+      bar.classList.remove("hidden");
+      badge.classList.remove("hidden");
+      badge.innerText = totalQty;
+      document.getElementById("totalQty").innerText = totalQty;
+      document.getElementById("totalPrice").innerText = formatMoney(totalPrice);
+    } else {
+      bar.classList.add("hidden");
+      badge.classList.add("hidden");
+      closeCart();
+    }
+  }
+
+  function openCart() {
+    const { totalQty, totalPrice, items } = calculateTotals();
+    if (totalQty === 0) {
+      alert("السلة فارغة حالياً.");
+      return;
+    }
+
+    document.getElementById("cartItemsList").innerHTML = items.map(({ prod, qty, unitPrice, subTotal }) => `
+      <div class="cart-item">
+        <div>
+          <strong>${prod.name}</strong><br>
+          <small style="color:var(--muted)">${qty} × ${formatMoney(unitPrice)}</small>
+        </div>
+        <div style="font-weight:800">${formatMoney(subTotal)}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("modalTotal").innerText = formatMoney(totalPrice);
+    document.getElementById("cartModal").classList.add("open");
+    document.body.classList.add("modal-open");
+  }
+
+  function closeCart() {
+    document.getElementById("cartModal").classList.remove("open");
+    document.body.classList.remove("modal-open");
+  }
+
+  function handleBackdropClick(e) {
+    if (e.target.id === "cartModal") closeCart();
+  }
+
+  function sendToWhatsApp() {
+    const { totalQty, totalPrice, items } = calculateTotals();
+    if (totalQty === 0 || items.length === 0) {
+      alert("السلة فارغة حالياً.");
+      return;
+    }
+
+    const name = document.getElementById("custName").value.trim();
+    const address = document.getElementById("custAddress").value.trim();
+    const notes = document.getElementById("custNotes").value.trim();
+
+    if (!name || !address) {
+      alert("يرجى إدخال الاسم والعنوان لإتمام الطلب.");
+      return;
+    }
+
+    const cleanPhone = String(STORE_CONFIG.whatsappNumber || "").replace(/[^0-9]/g, "");
+    if (!cleanPhone) {
+      alert("رقم الواتساب غير مضبوط.");
+      return;
+    }
+
+    const line = "════════════════════";
+    const dash = "────────────────────";
+
+    let message = `🛍️ *طلب جديد — ${STORE_CONFIG.name}*\n`;
+    message += `${line}\n`;
+    message += `👤 *الزبون:* ${name}\n`;
+    message += `📍 *العنوان:* ${address}\n`;
+    if (notes) {
+      message += `📝 *ملاحظات:* ${notes}\n`;
+    }
+    message += `${line}\n`;
+    message += `📋 *جدول المنتجات (${totalQty} قطعة):*\n\n`;
+
+    items.forEach(({ prod, qty, unitPrice, subTotal }, index) => {
+      const shadeTxt = prod.shade ? ` │ الخيار/الدرجة: *${prod.shade}*` : "";
+      message += `*#${index + 1} │ ${prod.name}*\n`;
+      message += `الكمية: *${qty}* │ السعر: ${formatMoney(unitPrice)}${shadeTxt}\n`;
+      message += `المجموع: *${formatMoney(subTotal)}*\n`;
+      if (index < items.length - 1) {
+        message += `${dash}\n`;
+      }
+    });
+
+    message += `\n${line}\n`;
+    message += `🧾 *عدد القطع:* ${totalQty}\n`;
+    message += `💰 *الإجمالي النهائي:* *${formatMoney(totalPrice)}*`;
+
+    const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  document.getElementById("searchInput").addEventListener("input", renderProducts);
+  initCategories();
+  renderProducts();
+  updateCartBar();
+</script>
+</body>
+</html>
